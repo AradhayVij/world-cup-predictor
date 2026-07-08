@@ -40,3 +40,27 @@ streamlit run app.py
 - Elo rating system to push accuracy toward 58-63%
 - Kelly Criterion backtesting simulator for risk-adjusted decision making
 - Integration of current squad FIFA ratings for active tournament predictions
+## Phase 2 — Club Football Model + Kelly Criterion Backtesting
+
+### Club Model
+- Trained on 110,436 club matches across 42 leagues (2000-2021)
+- Added Elo ratings as primary feature — mathematically derived
+  win probability for every match
+- Gradient Boosting classifier: 50.5% accuracy, +6.6pts over baseline
+
+### Kelly Criterion Backtesting
+- Backtested across 19,624 matches (2022-2025)
+- Applied fractional Kelly Criterion position sizing
+- Result: strategy not profitable due to 5.68% bookmaker margin
+  and miscalibrated probability outputs
+- Diagnosed root cause: model overconfident in underdog predictions
+- Identified fix: Platt Scaling probability calibration
+- Finding consistent with Constantinou & Fenton (2013) sports
+  betting literature
+
+### Key Learnings
+- Prediction accuracy (50.5%) does not guarantee betting profitability
+- Bookmaker vig of ~5-6% creates a significant hurdle for any model
+- Probability calibration is essential before applying Kelly Criterion
+- Negative results, when properly diagnosed, are as valuable as
+  positive ones in quantitative research
